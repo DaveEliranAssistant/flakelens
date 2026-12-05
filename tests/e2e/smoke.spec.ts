@@ -42,7 +42,7 @@ test("loads the synthetic demo and shows flaky and regression verdicts", async (
   expect(flaky).not.toContain(REGRESSION_TEST_ID);
 
   const regressionRow = page.locator('[data-testid="test-row"][data-verdict="regression"]');
-  await expect(regressionRow).toHaveCount(0);
+  await expect(regressionRow).toHaveCount(1);
   await expect(regressionRow.locator('[data-testid="introduced-commit"]')).toHaveText(introduced);
 
   // Impact order: search 10, tax 8, inventory 8, cart 7, session 6.
