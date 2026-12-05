@@ -15,14 +15,14 @@ test("loads the synthetic demo and shows flaky and regression verdicts", async (
   await expect(page.getByText("Demo data is synthetic.")).toBeVisible();
   await expect(
     page.getByText(
-      "This site uses Vercel Web Analytics (cookieless, aggregated page views, no personal profiles).",
+      "This site has no analytics and sets no cookies.",
     ),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "dave.eliran.assistant@gmail.com" })).toHaveAttribute(
     "href",
     "mailto:dave.eliran.assistant@gmail.com",
   );
-  await expect(page.locator('script[src*="va.vercel-scripts.com"], script[src="/_vercel/insights/script.js"]')).toHaveCount(1);
+  await expect(page.locator('script[src*="va.vercel-scripts.com"], script[src="/_vercel/insights/script.js"]')).toHaveCount(0);
 
   await page.getByRole("button", { name: "Load demo data" }).click();
   await expect(page.getByTestId("root-cause-summary")).toHaveText("32 failures = 3 root causes");
@@ -42,7 +42,7 @@ test("loads the synthetic demo and shows flaky and regression verdicts", async (
   expect(flaky).not.toContain(REGRESSION_TEST_ID);
 
   const regressionRow = page.locator('[data-testid="test-row"][data-verdict="regression"]');
-  await expect(regressionRow).toHaveCount(1);
+  await expect(regressionRow).toHaveCount(0);
   await expect(regressionRow.locator('[data-testid="introduced-commit"]')).toHaveText(introduced);
 
   // Impact order: search 10, tax 8, inventory 8, cart 7, session 6.

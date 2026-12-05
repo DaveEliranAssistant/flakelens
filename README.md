@@ -51,7 +51,7 @@ The table stores the normalized email, consent, `created_at`, source (`landing`)
 
 Vercel runs `npm run vercel-build`, which applies `sql/waitlist.sql` and then `next build`. The migration reads `DATABASE_URL_POOLED`, then `DATABASE_URL`. If neither is set, the migration is skipped and the build continues, and the form says the waitlist is temporarily unavailable. If a URL is set and the migration fails, the build stops and the log does not include the connection string. `npm run build` does not migrate. `npm run db:migrate` runs only the migration.
 
-This site uses Vercel Web Analytics (cookieless, aggregated page views, no personal profiles). Privacy questions: dave.eliran.assistant@gmail.com.
+This site has no analytics and sets no cookies. Privacy questions: dave.eliran.assistant@gmail.com.
 
 ## How a verdict is chosen
 

@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
@@ -19,7 +18,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         {children}
-        <Analytics />
       </body>
     </html>
   );
