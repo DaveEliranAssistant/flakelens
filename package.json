@@ -21,7 +21,6 @@
     "test:pack": "npm run build:cli && node scripts/test-cli-pack.mjs"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "fast-xml-parser": "^5.11.2",
     "next": "^16.4.6",
     "pg": "^8.23.1",
